@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Liatris Analytics Dashboard – 2026年4月</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --primary: #4285F4;
+      --accent: #34A853;
+      --warn: #FBBC05;
+      --danger: #EA4335;
+      --text: #1a1a2e;
+      --muted: #6c757d;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+           background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff; padding: 20px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.5px; }
+    header .period { font-size: .85rem; opacity: .7; }
+    .badge {
+      background: rgba(66,133,244,.2); color: #93c5fd;
+      border: 1px solid rgba(66,133,244,.3);
+      padding: 4px 10px; border-radius: 20px; font-size: .75rem;
+    }
+    .note {
+      background: #fff8e1; border-left: 4px solid var(--warn);
+      padding: 10px 16px; font-size: .82rem; color: #555;
+      margin: 12px 32px 0;
+    }
+    main { padding: 24px 32px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+      border-top: 3px solid var(--primary);
+    }
+    .kpi:nth-child(2) { border-color: var(--accent); }
+    .kpi:nth-child(3) { border-color: var(--warn); }
+    .kpi:nth-child(4) { border-color: var(--danger); }
+    .kpi:nth-child(5) { border-color: #9C27B0; }
+    .kpi-label { font-size: .78rem; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .kpi-sub   { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+    .charts-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: .95rem; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+    .bottom-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    th { text-align: left; padding: 8px 10px; color: var(--muted);
+         border-bottom: 2px solid var(--border); font-weight: 600; font-size: .75rem; text-transform: uppercase; }
+    td { padding: 10px 10px; border-bottom: 1px solid var(--border); }
+    td.rank { color: var(--muted); font-size: .8rem; width: 28px; }
+    td.path { font-family: monospace; font-size: .82rem; }
+    td.views-cell { width: 45%; }
+    .bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .bar { height: 8px; background: var(--primary); border-radius: 4px; min-width: 4px; }
+    td.time { color: var(--muted); font-size: .82rem; text-align: right; }
+    .channel-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+    .channel-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .channel-name { flex: 1; font-size: .85rem; }
+    .channel-sessions { font-size: .85rem; font-weight: 600; }
+    .channel-conv { font-size: .78rem; color: var(--muted); margin-top: 1px; }
+    footer { text-align: center; padding: 20px; font-size: .78rem; color: var(--muted); }
+    @media(max-width:900px){
+      .kpi-grid { grid-template-columns: repeat(2,1fr); }
+      .charts-grid,.bottom-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>📊 Liatris Analytics Dashboard</h1>
+    <div class="period">2026年4月 月次レポート（自動生成）</div>
+  </div>
+  <div class="badge">Claude Code 自動生成</div>
+</header>
+<div class="note">
+  ⚠️ このダッシュボードのデータはすべて <strong>フィクション</strong>（generate_dashboard.py によるサンプル生成）です。実際の計測値ではありません。
+</div>
+<main>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">総セッション</div>
+      <div class="kpi-value">44,739</div>
+      <div class="kpi-sub">過去30日間</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">ユニークユーザー</div>
+      <div class="kpi-value">36,125</div>
+      <div class="kpi-sub">過去30日間</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">平均直帰率</div>
+      <div class="kpi-value">49.1%</div>
+      <div class="kpi-sub">業界平均: 55%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">平均CVR</div>
+      <div class="kpi-value">2.67%</div>
+      <div class="kpi-sub">先月比 +0.4pt</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">推定売上</div>
+      <div class="kpi-value">¥6,453,296</div>
+      <div class="kpi-sub">※フィクション値</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <h2>セッション数 / ユーザー数（日別）</h2>
+      <canvas id="lineChart" height="120"></canvas>
+    </div>
+    <div class="card">
+      <h2>チャネル別セッション</h2>
+      <canvas id="doughnutChart" height="180"></canvas>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="card">
+      <h2>上位ページ（ページビュー数）</h2>
+      <table>
+        <thead><tr><th>#</th><th>ページ</th><th>PV数</th><th>滞在時間</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="path">/</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:100%"></div>
+              <span>18,420</span>
+            </div>
+          </td>
+          <td class="time">2:34</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="path">/services</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:53%"></div>
+              <span>9,830</span>
+            </div>
+          </td>
+          <td class="time">3:12</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="path">/blog/ai-tips</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:41%"></div>
+              <span>7,650</span>
+            </div>
+          </td>
+          <td class="time">4:45</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="path">/pricing</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:29%"></div>
+              <span>5,420</span>
+            </div>
+          </td>
+          <td class="time">2:58</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td class="path">/contact</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:22%"></div>
+              <span>4,210</span>
+            </div>
+          </td>
+          <td class="time">1:22</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td class="path">/blog/claude-code</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:21%"></div>
+              <span>3,980</span>
+            </div>
+          </td>
+          <td class="time">5:31</td>
+        </tr>
+        <tr>
+          <td class="rank">7</td>
+          <td class="path">/about</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:16%"></div>
+              <span>3,120</span>
+            </div>
+          </td>
+          <td class="time">1:48</td>
+        </tr>
+        <tr>
+          <td class="rank">8</td>
+          <td class="path">/case-studies</td>
+          <td class="views-cell">
+            <div class="bar-wrap">
+              <div class="bar" style="width:15%"></div>
+              <span>2,890</span>
+            </div>
+          </td>
+          <td class="time">4:02</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>チャネル別詳細</h2>
+      <div class="channel-row">
+        <div class="channel-dot" style="background:#4285F4"></div>
+        <div class="channel-name">Organic Search</div>
+        <div>
+          <div class="channel-sessions">12,450</div>
+          <div class="channel-conv">CVR 3.2%</div>
+        </div>
+      </div><div class="channel-row">
+        <div class="channel-dot" style="background:#34A853"></div>
+        <div class="channel-name">Direct</div>
+        <div>
+          <div class="channel-sessions">8,320</div>
+          <div class="channel-conv">CVR 4.1%</div>
+        </div>
+      </div><div class="channel-row">
+        <div class="channel-dot" style="background:#FBBC05"></div>
+        <div class="channel-name">Social</div>
+        <div>
+          <div class="channel-sessions">5,610</div>
+          <div class="channel-conv">CVR 1.8%</div>
+        </div>
+      </div><div class="channel-row">
+        <div class="channel-dot" style="background:#EA4335"></div>
+        <div class="channel-name">Email</div>
+        <div>
+          <div class="channel-sessions">3,890</div>
+          <div class="channel-conv">CVR 5.6%</div>
+        </div>
+      </div><div class="channel-row">
+        <div class="channel-dot" style="background:#9C27B0"></div>
+        <div class="channel-name">Paid Search</div>
+        <div>
+          <div class="channel-sessions">2,740</div>
+          <div class="channel-conv">CVR 6.3%</div>
+        </div>
+      </div><div class="channel-row">
+        <div class="channel-dot" style="background:#00BCD4"></div>
+        <div class="channel-name">Referral</div>
+        <div>
+          <div class="channel-sessions">1,580</div>
+          <div class="channel-conv">CVR 2.9%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Generated by Claude Code on 2026年05月01日 · Data is fictional sample · Liatris Analytics Demo</footer>
+
+<script>
+const labels   = ["04/01", "04/02", "04/03", "04/04", "04/05", "04/06", "04/07", "04/08", "04/09", "04/10", "04/11", "04/12", "04/13", "04/14", "04/15", "04/16", "04/17", "04/18", "04/19", "04/20", "04/21", "04/22", "04/23", "04/24", "04/25", "04/26", "04/27", "04/28", "04/29", "04/30"];
+const sessions = [1028, 1916, 1834, 1659, 1126, 1489, 1341, 1575, 1540, 1392, 1728, 1346, 1893, 1940, 865, 1961, 1739, 1997, 1083, 1127, 1758, 1034, 1028, 1339, 1411, 1130, 1463, 1429, 1795, 1773];
+const users    = [724, 1374, 1504, 1234, 945, 1072, 1155, 1127, 1255, 1248, 1429, 1131, 1601, 1443, 744, 1716, 1266, 1569, 868, 967, 1416, 864, 779, 1197, 1225, 912, 1167, 1068, 1549, 1576];
+const convRates= [2.0, 1.31, 3.78, 4.11, 1.76, 2.49, 3.13, 3.46, 1.36, 4.32, 2.53, 1.46, 2.57, 3.97, 1.44, 3.56, 3.88, 2.5, 1.37, 1.43, 4.3, 2.16, 1.21, 3.03, 1.92, 3.11, 2.51, 3.24, 3.12, 3.1];
+
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'セッション',
+        data: sessions,
+        borderColor: '#4285F4',
+        backgroundColor: 'rgba(66,133,244,.1)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 2,
+      },
+      {
+        label: 'ユーザー',
+        data: users,
+        borderColor: '#34A853',
+        backgroundColor: 'rgba(52,168,83,.1)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 2,
+      },
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: { y: { beginAtZero: false } }
+  }
+});
+
+new Chart(document.getElementById('doughnutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ["Organic Search", "Direct", "Social", "Email", "Paid Search", "Referral"],
+    datasets: [{ data: [12450, 8320, 5610, 3890, 2740, 1580], backgroundColor: ["#4285F4", "#34A853", "#FBBC05", "#EA4335", "#9C27B0", "#00BCD4"], borderWidth: 2 }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 11 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
