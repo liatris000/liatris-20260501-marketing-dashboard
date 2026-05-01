@@ -1,0 +1,2 @@
+# liatris-20260501-marketing-dashboard
+Claude CodeでGA4風マーケダッシュボードを10分で自動生成してみた
